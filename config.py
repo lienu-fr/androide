@@ -8,7 +8,7 @@ MODELE_WHISPER = "small"   # tiny < base < small < medium : plus gros = plus pr�
 LANGUE = "fr"
 
 # Cerveau (modèle de langage)
-MODELE_LLM = "llama3.2:3b"  # bon en français et léger
+MODELE_LLM = "qwen2.5:3b"  # bon en français et léger
 NOM_ROBOT = "Nova"
 
 # Voix (synthèse vocale)

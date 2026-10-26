@@ -64,3 +64,9 @@
   chaque consigne du prompt a des effets de bord, il faut retester après
   chaque modification
 - Prochaine fois : README et vidéo de démo
+
+- Test comparatif (5 essais chacun) : qwen2.5:3b 5/5 en 0,38 s,
+  llama3.2:3b 5/5 en 0,60 s. Le few-shot était la vraie correction.
+  Modèle conservé : qwen2.5:3b
+- Appris : changer deux choses en même temps empêche de savoir laquelle
+  a fonctionné
