@@ -50,10 +50,14 @@ class Cerveau:
 
 if __name__ == "__main__":
     # Test au clavier, sans micro ni voix
+    import time
+
     cerveau = Cerveau()
     while True:
         texte = input("Toi : ")
         if texte.lower() in ("quit", "exit"):
             break
+        debut = time.perf_counter()
         geste, reponse = cerveau.repondre(texte)
-        print(f"[{geste}] {NOM_ROBOT} : {reponse}")
+        duree = time.perf_counter() - debut
+        print(f"[{geste}] {NOM_ROBOT} : {reponse}  ({duree:.1f} s)")
