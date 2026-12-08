@@ -3,7 +3,7 @@
 Assistant vocal 100 % local (sans cloud) qui écoute, répond et choisit
 un geste. Phase 1 d'un projet de robot humanoïde miniature.
 
-Vidéo de démonstration : à venir
+Vidéo de démonstration : https://www.youtube.com/shorts/pIRExIQcjrs
 
 ## Architecture
 ```
