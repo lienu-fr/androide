@@ -3,11 +3,13 @@
 Assistant vocal 100 % local (sans cloud) qui écoute, répond et choisit
 un geste. Phase 1 d'un projet de robot humanoïde miniature.
 
-[Vidéo de démonstration](lien)
+Vidéo de démonstration : à venir
 
 ## Architecture
+```
 micro -> oreille (faster-whisper) -> cerveau (Ollama) -> voix (Piper)
                                           -> gestes (actions.py)
+```
 
 ## Choix techniques
 - Local plutôt qu'API : gratuit, hors ligne, transposable sur Raspberry Pi
@@ -20,7 +22,55 @@ micro -> oreille (faster-whisper) -> cerveau (Ollama) -> voix (Piper)
 | Cerveau | 0,7 s |
 
 ## Installation
-(les commandes de l'étape 0)
+
+Testé sous Windows 11. Prérequis : [Python 3.10 ou plus](https://www.python.org/downloads/), un micro et des haut-parleurs.
+
+**1. Récupérer le projet et créer l'environnement Python**
+```powershell
+git clone https://github.com/lienu-fr/androide.git
+cd androide
+python -m venv .venv
+.venv\Scripts\python -m pip install -r requirements.txt
+```
+
+**2. Installer le modèle de langage**
+
+Installer [Ollama](https://ollama.com/download), puis :
+```powershell
+ollama pull qwen2.5:3b
+```
+
+**3. Vérifier la voix**
+
+Le dossier `modeles/` doit contenir `fr_FR-siwis-medium.onnx` et `fr_FR-siwis-medium.onnx.json`.
+S'ils manquent, les télécharger depuis
+[piper-voices](https://huggingface.co/rhasspy/piper-voices/tree/main/fr/fr_FR/siwis/medium).
+
+## Utilisation
+
+1. Vérifier qu'Ollama est lancé (icône dans la barre des tâches).
+2. Dans le dossier du projet :
+   ```powershell
+   .venv\Scripts\python main.py
+   ```
+3. Appuyer sur **Entrée**, parler, puis rappuyer sur **Entrée**.
+4. Dire « au revoir » pour arrêter.
+
+Le premier échange prend plus de temps (chargement des modèles), les suivants sont rapides.
+
+**Tester chaque module séparément**
+
+| Commande | Ce qu'elle teste |
+|---|---|
+| `.venv\Scripts\python cerveau.py` | Conversation au clavier, sans micro ni voix |
+| `.venv\Scripts\python micro.py` | Enregistrement et réécoute du micro |
+| `.venv\Scripts\python oreille.py` | Reconnaissance vocale seule |
+| `.venv\Scripts\python voix.py` | Synthèse vocale seule |
+
+**En cas de problème**
+- *Erreur de connexion à Ollama* : lancer l'application Ollama.
+- *Modèle introuvable* : `ollama pull qwen2.5:3b`.
+- *« Je n'ai rien entendu »* : vérifier le micro par défaut dans Paramètres > Système > Son > Entrée.
 
 ## Feuille de route
 - [x] Phase 1 : cerveau vocal
