@@ -1,4 +1,4 @@
-# Nova — cerveau vocal d'un robot humanoïde
+# Nova : cerveau vocal d'un robot humanoïde
 
 Assistant vocal 100 % local (sans cloud) qui écoute, répond et choisit
 un geste. Phase 1 d'un projet de robot humanoïde miniature.
